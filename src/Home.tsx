@@ -14,7 +14,7 @@ const TRINITY_THEME: Theme = {
 export function Home() {
   useTheme(TRINITY_THEME);
   useEffect(() => {
-    document.title = 'Trinity Restaurant (Prototype) — restaurant websites by Trinity Tech';
+    document.title = 'Restaurant (Prototype) — restaurant websites by Trinity Tech';
   }, []);
 
   return (
@@ -160,7 +160,7 @@ export function Home() {
 
       <footer className="border-t border-white/10">
         <div className="wrap py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
-          <p><b className="text-white">Trinity Restaurant (Prototype)</b> is a prototype by Trinity Tech. Food photos from Unsplash.</p>
+          <p><b className="text-white">Restaurant (Prototype)</b> is a prototype by Trinity Tech. Food photos from Unsplash.</p>
           <TrinityCredit />
         </div>
       </footer>

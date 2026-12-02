@@ -183,7 +183,7 @@ export function RestaurantPage({ r }: { r: Restaurant }) {
   const total = r.menu.flatMap(c => c.items).reduce((s, i) => s + (cart[i.name] ?? 0) * i.price, 0);
   const setQty = (name: string, q: number) => { const c = { ...cart }; if (q <= 0) delete c[name]; else c[name] = q; setCart(c); };
   const now = useNow();
-  useEffect(() => { document.title = `${r.name} · Trinity Restaurant (Prototype)`; }, [r]);
+  useEffect(() => { document.title = `${r.name} · Restaurant (Prototype)`; }, [r]);
   useEffect(() => { document.body.style.overflow = sheet ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [sheet]);
   const openCart = () => (window.matchMedia('(min-width: 1024px)').matches ? scrollToId('menu') : setSheet(true));
 

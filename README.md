@@ -1,4 +1,4 @@
-# Trinity Restaurant (Prototype)
+# Restaurant (Prototype)
 
 A prototype by [Trinity Tech](https://trinity-tech.vercel.app) that explains **what a restaurant website is** and shows **4 sample restaurant websites**.
 
