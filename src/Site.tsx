@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Clock, MapPin, Menu as MenuIcon, Phone, Plus, Search, ShoppingBag, Sparkles, Star, X } from 'lucide-react';
 import { DAILY_SPECIAL, RESTAURANTS, creditUrl, fmt, inr, openStatus, photoUrl, type Item, type Restaurant } from './restaurants';
 import { CakeBuilder, CartPanel, QrSection, Reserve, Stepper, type Cart } from './Extras';
+import { RestaurantHero } from './Heroes';
 import { PrototypeBar, Reveal, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
 
 const neighbours = (r: Restaurant) => {
@@ -193,30 +194,7 @@ export function RestaurantPage({ r }: { r: Restaurant }) {
       <Header r={r} cartCount={count} onCart={openCart} />
 
       <main>
-        {/* hero */}
-        <section className="relative min-h-[560px] sm:min-h-[620px] flex items-end overflow-hidden">
-          <img src={photoUrl(r.hero.photo.id, 1800)} alt="" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
-          <div className="wrap relative pb-14 sm:pb-20 pt-24 text-white">
-            <div className="flex flex-wrap gap-2 text-sm">
-              <span className="rounded-full bg-white/15 backdrop-blur px-3 py-1">{r.cuisine}</span>
-              <span className="rounded-full bg-white/15 backdrop-blur px-3 py-1"><Status r={r} /></span>
-              {r.pureVeg && <span className="rounded-full bg-green-700 px-3 py-1 font-semibold">100% veg</span>}
-            </div>
-            <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-              className="mt-5 font-display text-[44px] sm:text-[72px] leading-[1.02] font-bold max-w-3xl">{r.hero.title}</motion.h1>
-            <p className="mt-5 text-lg text-white/85 max-w-xl">{r.hero.text}</p>
-            {r.slug === 'tiffins' && (
-              <div className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-white/15 backdrop-blur px-4 py-2.5 text-sm">
-                <Sparkles className="w-4 h-4 text-yellow-300" /> Today's special: <b>{DAILY_SPECIAL[now.getDay()]}</b>
-              </div>
-            )}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => scrollToId(CTA_TARGET[r.extra])} className="btn-accent h-12 px-6">{r.hero.cta} <ArrowRight className="w-4 h-4" /></button>
-              <button onClick={() => scrollToId('menu')} className="btn h-12 px-6 bg-white/15 text-white hover:bg-white/25 backdrop-blur">View menu</button>
-            </div>
-          </div>
-        </section>
+        <RestaurantHero r={r} onCta={() => scrollToId(CTA_TARGET[r.extra])} special={r.slug === 'tiffins' ? DAILY_SPECIAL[now.getDay()] : undefined} />
 
         {r.extra === 'reserve' && <Reserve r={r} />}
         {r.extra === 'cake' && <CakeBuilder />}
