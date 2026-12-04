@@ -26,7 +26,7 @@ export function Home() {
         </div>
       </div>
       <header className="wrap h-16 flex items-center justify-between gap-4">
-        <a href="#/" className="flex items-center gap-2.5">
+        <a href="#/all" className="flex items-center gap-2.5">
           <img src="/mark.png" alt="" className="w-10 h-8 object-contain drop-shadow-[0_0_10px_rgba(232,163,61,0.45)]" />
           <span className="leading-none">
             <span className="block font-brand font-bold tracking-[0.12em] text-[15px]">TRINITY RESTAURANT <span className="font-sans tracking-normal text-gold text-[13px]">(Prototype)</span></span>
