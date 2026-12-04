@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight, Clock, MapPin, Menu as MenuIcon, Phone, Plus, Se
 import { DAILY_SPECIAL, RESTAURANTS, creditUrl, fmt, inr, openStatus, photoUrl, type Item, type Restaurant } from './restaurants';
 import { CakeBuilder, CartPanel, QrSection, Reserve, Stepper, type Cart } from './Extras';
 import { RestaurantHero } from './Heroes';
+import { QuoteWall } from './trinity/deep';
+import { Parallax } from './trinity/kit';
 import { PrototypeBar, Reveal, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
 
 const neighbours = (r: Restaurant) => {
@@ -140,7 +142,7 @@ function MenuSection({ r, cart, setQty }: { r: Restaurant; cart?: Cart; setQty?:
             {searching && <h3 className="font-display text-2xl font-bold mb-3">{g.cat}</h3>}
             <ul className="grid sm:grid-cols-2 gap-4">
               {g.items.map(i => (
-                <li key={i.name} className="rounded-2xl border border-line bg-card p-4 flex gap-4">
+                <li key={i.name} className="group rounded-2xl border border-line bg-card p-4 flex gap-4 transition-transform duration-500 hover:-translate-y-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <FoodMark item={i} />
@@ -152,7 +154,7 @@ function MenuSection({ r, cart, setQty }: { r: Restaurant; cart?: Cart; setQty?:
                   </div>
                   <div className="w-28 shrink-0 flex flex-col items-center">
                     {i.photo
-                      ? <img src={photoUrl(i.photo.id, 300)} alt={i.name} loading="lazy" className="w-28 h-24 rounded-xl object-cover bg-soft" />
+                      ? <div className="w-28 h-24 rounded-xl overflow-hidden bg-soft"><img src={photoUrl(i.photo.id, 300)} alt={i.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" /></div>
                       : <div className="w-28 h-4" />}
                     {setQty && cart && (
                       <div className={i.photo ? '-mt-4' : 'mt-auto'}>
@@ -225,13 +227,22 @@ export function RestaurantPage({ r }: { r: Restaurant }) {
         {/* about */}
         <section id="about" className="py-20 sm:py-24 scroll-mt-16">
           <div className="wrap grid lg:grid-cols-2 gap-12 items-center">
-            <Reveal><img src={photoUrl(r.about.photo.id, 1000)} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover rounded-[32px] bg-soft" /></Reveal>
+            <Reveal>
+              <div className="relative">
+                <div className="absolute -inset-3 sm:-inset-4 -translate-x-3 translate-y-4 sm:-translate-x-5 sm:translate-y-6 rounded-[36px] bg-accent/15" aria-hidden />
+                <Parallax speed={0.08} className="relative aspect-[4/3] rounded-[32px] bg-soft"><img src={photoUrl(r.about.photo.id, 1000)} alt="" loading="lazy" className="w-full h-full object-cover" /></Parallax>
+                <div className="absolute -bottom-6 right-6 rounded-2xl bg-accent text-on-accent px-5 py-3 shadow-[0_20px_40px_-20px_var(--accent)]">
+                  <div className="font-display text-3xl font-bold leading-none">{r.about.stats[0].v}</div>
+                  <div className="text-xs opacity-85 mt-1">{r.about.stats[0].l}</div>
+                </div>
+              </div>
+            </Reveal>
             <Reveal delay={0.08}>
               <span className="eyebrow">Our story</span>
               <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold leading-tight">{r.about.title}</h2>
               <p className="mt-5 text-lg text-muted">{r.about.text}</p>
               <div className="mt-8 grid grid-cols-3 gap-3">
-                {r.about.stats.map(s => <div key={s.l} className="rounded-2xl bg-soft p-4"><div className="font-display text-2xl sm:text-3xl font-bold text-accent">{s.v}</div><div className="text-xs text-muted mt-1">{s.l}</div></div>)}
+                {r.about.stats.map(s => <div key={s.l} className="border-t-2 border-accent pt-3"><div className="font-display text-2xl sm:text-3xl font-bold">{s.v}</div><div className="text-xs text-muted mt-1">{s.l}</div></div>)}
               </div>
             </Reveal>
           </div>
@@ -243,7 +254,7 @@ export function RestaurantPage({ r }: { r: Restaurant }) {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
               {r.gallery.map((p, i) => (
                 <Reveal key={p.id} delay={(i % 3) * 0.05} className={i === 0 ? 'col-span-2 row-span-2' : ''}>
-                  <img src={photoUrl(p.id, i === 0 ? 1200 : 600)} alt="" loading="lazy" className="w-full h-full min-h-[160px] aspect-square object-cover rounded-2xl sm:rounded-3xl bg-soft" />
+                  <div className="group h-full overflow-hidden rounded-2xl sm:rounded-3xl bg-soft"><img src={photoUrl(p.id, i === 0 ? 1200 : 600)} alt="" loading="lazy" className="w-full h-full min-h-[160px] aspect-square object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" /></div>
                 </Reveal>
               ))}
             </div>
@@ -253,16 +264,11 @@ export function RestaurantPage({ r }: { r: Restaurant }) {
         {/* reviews */}
         <section className="py-20 sm:py-24 bg-soft">
           <div className="wrap">
-            <h2 className="font-display text-4xl sm:text-5xl font-bold">What guests say</h2>
-            <div className="mt-8 grid md:grid-cols-3 gap-5">
-              {r.reviews.map(v => (
-                <figure key={v.name} className="rounded-3xl bg-card border border-line p-6">
-                  <div className="flex gap-0.5 text-amber-500" aria-label={`${v.stars} out of 5 stars`} role="img">{Array.from({ length: 5 }, (_, k) => <Star key={k} className={`w-4 h-4 ${k < v.stars ? 'fill-current' : 'opacity-30'}`} />)}</div>
-                  <blockquote className="mt-3 text-[17px]">“{v.text}”</blockquote>
-                  <figcaption className="mt-4 text-sm font-semibold">{v.name}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <Reveal className="max-w-2xl mb-10">
+              <span className="eyebrow">Reviews</span>
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold">What guests say</h2>
+            </Reveal>
+            <QuoteWall items={r.reviews.map(v => ({ text: v.text, name: v.name, role: `${v.stars} out of 5 · sample review` }))} />
           </div>
         </section>
 
@@ -279,13 +285,13 @@ export function RestaurantPage({ r }: { r: Restaurant }) {
               </div>
               <a href={`https://www.google.com/maps/search/${encodeURIComponent(`${r.contact.area}, ${r.contact.city}`)}`} target="_blank" rel="noreferrer" className="btn-line mt-6"><MapPin className="w-4 h-4" /> Directions on Google Maps</a>
             </div>
-            <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
+            <div className="rounded-3xl border border-line bg-card p-6 sm:p-8 shadow-[0_40px_90px_-40px_var(--accent)] ring-1 ring-accent/15">
               <div className="font-semibold flex items-center gap-2"><Clock className="w-5 h-5 text-accent" /> Opening hours</div>
               <ul className="mt-4 divide-y divide-line">
                 {r.hours.map(h => {
                   const today = h.days.includes(now.getDay());
                   return (
-                    <li key={h.label} className={`py-3 flex justify-between gap-4 ${today ? 'font-semibold' : ''}`}>
+                    <li key={h.label} className={`py-3 flex justify-between gap-4 ${today ? 'font-semibold -mx-3 px-3 rounded-xl bg-accent/10 border-transparent' : ''}`}>
                       <span>{h.label}{today && <span className="ml-2 text-xs text-accent">Today</span>}</span>
                       <span className={h.days.length ? '' : 'text-muted'}>{h.days.length ? `${fmt(h.open)} – ${fmt(h.close)}` : 'Closed'}</span>
                     </li>
